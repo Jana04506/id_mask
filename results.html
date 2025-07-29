@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Masked Result</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #00c9ff, #92fe9d);
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+      transition: background 0.5s, color 0.5s;
+    }
+    .result-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .img-frame {
+      border: 4px solid #0072ff;
+      border-radius: 10px;
+      padding: 5px;
+      background: white;
+    }
+    .btn-again, .btn-download {
+      background: linear-gradient(to right, #ff416c, #ff4b2b);
+      border: none;
+      border-radius: 30px;
+      color: white;
+      padding: 10px 30px;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    .btn-again:hover, .btn-download:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff4b2b;
+    }
+    body.dark-mode {
+      background: #121212;
+      color: #eee;
+    }
+    body.dark-mode .result-card {
+      background-color: #1e1e1e;
+    }
+    body.dark-mode .img-frame {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container mt-5">
+    <div class="result-card text-center">
+      <h2 class="mb-4">✅ Masked ID Image</h2>
+
+      <div class="form-check form-switch float-end">
+        <input class="form-check-input" type="checkbox" id="darkModeSwitch">
+        <label class="form-check-label" for="darkModeSwitch">Dark Mode</label>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-md-6 mb-3">
+          <h5>Original</h5>
+          <div class="img-frame">
+            <img src="{{ original_url }}" alt="Original Image" class="img-fluid rounded">
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <h5>Masked</h5>
+          <div class="img-frame">
+            <img src="{{ masked_url }}" alt="Masked Image" class="img-fluid rounded" id="maskedImage">
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex justify-content-center gap-3">
+        <a href="/" class="btn btn-again">🔁 Upload Another</a>
+        <a href="{{ masked_url }}" class="btn btn-download" download>⬇️ Download Masked Image</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('darkModeSwitch').addEventListener('change', function () {
+      document.body.classList.toggle('dark-mode');
+    });
+  </script>
+
+</body>
+</html>

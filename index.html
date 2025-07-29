@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ID Document Masking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container mt-5">
+    <div class="card shadow-lg p-4">
+      <h2 class="text-center mb-4">🔐 ID Document Masking Tool</h2>
+
+      <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="file" class="form-label">Upload your ID image:</label>
+          <input type="file" class="form-control" name="file" id="file" accept="image/*" required>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary">Upload & Mask</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
